@@ -126,12 +126,35 @@ The final structure and responsibilities will be refined based on the analytical
 
 ## Project Roadmap
 
-- [ ] **Phase 1 — Project Setup & Data Exploration**
-  - [ ] Set up Synthea locally
-  - [ ] Generate 10,000 synthetic patients
-  - [ ] Export CSV datasets
-  - [ ] Inventory available datasets and fields
-  - [ ] Map relationships between datasets
+## Project Progress
+
+### Phase 1 — Project Setup & Data Exploration
+
+- [x] Set up Synthea locally
+- [x] Install and configure Java 25
+- [x] Generate synthetic patient population
+- [x] Generate 11,207 synthetic patients
+- [x] Export 17 CSV datasets
+- [x] Record initial dataset sizes and row counts
+- [ ] Document table schemas and column definitions
+- [ ] Identify primary and foreign key relationships
+- [ ] Design initial relational data model
+
+**Dataset summary:**
+- Patients: 11,207
+- Encounters: 616,188
+- Conditions: 385,536
+- Observations: 7,708,230
+- Claims: 1,113,827
+- Claims transactions: 11,511,565
+- Total datasets: 18
+
+**Generation configuration:**
+- Population: 11,207 patients
+- Location: California
+- Random seed: 12345
+- Export format: CSV
+- Generator: Synthea
 
 - [ ] **Phase 2 — Data Engineering**
   - [ ] Set up Snowflake environment
