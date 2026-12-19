@@ -78,7 +78,62 @@ Referential integrity does not establish clinical accuracy, logical consistency 
 
 ## 4. Missing Value Assessment
 
-Status: Pending
+**Date performed:** December 13, 2026
+
+**Method:** Python-based column-level completeness profiling
+
+**Script:** [03_data_profiling.py](../python/03_data_profiling.py)
+
+### Scope
+
+Nine selected datasets were evaluated across 151 columns to identify missing values and establish preliminary data cleaning requirements.
+
+### Key Findings
+
+- Essential patient identifiers, birth dates, demographic categories, and modeled financial fields contain no missing values.
+- Encounter identifiers, timestamps, encounter classifications, and modeled cost fields are complete.
+- Condition identifiers, onset dates, and clinical classification codes are complete.
+- Organization and provider tables contain no missing values.
+- Missing condition, care plan, and medication stop dates may represent ongoing clinical activities.
+- Secondary insurance and additional diagnosis fields demonstrate substantial missingness.
+- Referring provider information is entirely unavailable.
+- Payer address and contact information is entirely unavailable.
+
+### Data Cleaning Strategy
+
+| Field | Missing Rate | Proposed Treatment |
+|---|---:|---|
+| patients.DEATHDATE | 89.23% | Preserve NULL |
+| patients.MARITAL | 35.09% | Categorize as unknown when required |
+| patients.FIPS | 5.51% | Investigate geographic classification |
+| encounters.REASONCODE | 37.31% | Retain records with unknown reasons |
+| conditions.STOP | 25.58% | Preserve NULL |
+| careplans.STOP | 47.73% | Preserve NULL |
+| medications.STOP | 5.47% | Preserve NULL |
+| claims.PRIMARYPATIENTINSURANCEID | 8.09% | Investigate coverage status |
+| claims.SECONDARYPATIENTINSURANCEID | 72.85% | Preserve NULL pending interpretation |
+| claims.REFERRINGPROVIDERID | 100% | Exclude from referral analysis |
+| Payer contact fields | 100% | Exclude from analytical views |
+
+### Business Implications
+
+The completeness of core analytical fields supports the planned healthcare utilization, patient segmentation, and modeled expenditure analyses.
+
+Missing referral information and encounter reason codes limit certain assessments of care coordination and referral pathways.
+
+### Data Governance
+
+- Preserve original source datasets.
+- Perform transformations in the analytical layer.
+- Avoid indiscriminate removal of incomplete records.
+- Document missing value treatment.
+- Exclude unnecessary personal identifiers from analytical views.
+
+### Limitations
+
+Completeness does not establish accuracy, clinical validity, or logical consistency. Missing value interpretations require validation against source definitions.
+
+**Status:** Initial completeness assessment completed; cleaning rules proposed.
 
 ## 5. Duplicate Record Assessment
 
@@ -94,7 +149,7 @@ Status: Pending
 - [x] Primary key completeness
 - [x] Foreign key integrity
 - [x] Orphaned record assessment
-- [ ] Missing value assessment
+- [x] Missing value assessment
 - [ ] Duplicate record assessment
 - [ ] Data type validation
 - [ ] Temporal consistency validation
