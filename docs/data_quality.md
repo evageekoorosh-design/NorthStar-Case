@@ -137,8 +137,50 @@ Completeness does not establish accuracy, clinical validity, or logical consiste
 
 ## 5. Duplicate Record Assessment
 
-Status: Pending
+**Method:** Python-based SHA-256 row hashing
 
+**Script:** [04_duplicate_validation.py](../python/04_duplicate_validation.py)
+
+### Scope
+
+Nine selected datasets containing a combined 2,670,063 records were evaluated for exact duplicate rows.
+
+| Table | Total Records | Unique Records | Duplicates | Duplicate Rate | Status |
+|---|---:|---:|---:|---:|---|
+| patients | 11,207 | 11,207 | 0 | 0.00% | PASS |
+| encounters | 616,188 | 616,188 | 0 | 0.00% | PASS |
+| conditions | 385,536 | 385,536 | 0 | 0.00% | PASS |
+| organizations | 4,886 | 4,886 | 0 | 0.00% | PASS |
+| providers | 4,886 | 4,886 | 0 | 0.00% | PASS |
+| careplans | 35,884 | 35,884 | 0 | 0.00% | PASS |
+| medications | 497,639 | 497,639 | 0 | 0.00% | PASS |
+| claims | 1,113,827 | 1,113,827 | 0 | 0.00% | PASS |
+| payers | 10 | 10 | 0 | 0.00% | PASS |
+
+### Methodology
+
+Each CSV record was converted into a SHA-256 hash and compared against previously processed records. Repeated hashes were counted as potential exact duplicate records.
+
+### Findings
+
+All nine tested datasets passed duplicate record validation. No exact duplicate records were detected.
+
+### Business Implications
+
+- Reduced risk of inflated healthcare utilization metrics caused by duplicate source records.
+- Increased confidence in patient-level and encounter-level aggregation.
+- Improved structural reliability of the analytical data foundation.
+- No exact-row deduplication required for the tested datasets.
+
+### Limitations
+
+This assessment detects exact duplicate rows but does not identify near-duplicates, clinically redundant events, or logically inconsistent records.
+
+One-to-many joins may still introduce analytical double counting if aggregation is performed at an incorrect level of granularity.
+
+Supplemental datasets outside the initial analytical scope have not yet been assessed.
+
+**Status: PASS — All nine selected datasets validated.**
 ## 6. Data Type and Logical Consistency Validation
 
 Status: Pending
