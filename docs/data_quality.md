@@ -181,9 +181,77 @@ One-to-many joins may still introduce analytical double counting if aggregation 
 Supplemental datasets outside the initial analytical scope have not yet been assessed.
 
 **Status: PASS — All nine selected datasets validated.**
+
 ## 6. Data Type and Logical Consistency Validation
 
-Status: Pending
+**Method:** Python-based temporal and numerical business rule validation
+
+**Scripts:**
+- [05_logical_validation.py](../python/05_logical_validation.py)
+- [06_medication_anomaly_analysis.py](../python/06_medication_anomaly_analysis.py)
+
+### Scope
+
+Five selected datasets containing 1,546,454 records were evaluated for date validity, temporal consistency, and selected numerical constraints.
+
+### Validation Results
+
+| Table | Records Assessed | Issue Flags | Status |
+|---|---:|---:|---|
+| patients | 11,207 | 0 | PASS |
+| encounters | 616,188 | 0 | PASS |
+| conditions | 385,536 | 0 | PASS |
+| careplans | 35,884 | 0 | PASS |
+| medications | 497,639 | 525 | REVIEW |
+| **Total** | **1,546,454** | **525** | **REVIEW** |
+
+### Medication Chronology Anomaly Investigation
+
+An additional investigation was conducted after identifying medication records with recorded stop dates preceding their start dates.
+
+| Metric | Result |
+|---|---:|
+| Medication records assessed | 497,639 |
+| Anomalous records | 525 |
+| Affected patients | 99 |
+| Affected encounters | 175 |
+| Medication anomaly rate | 0.1055% |
+| Minimum date discrepancy | 0.15 days |
+| Median date discrepancy | 6.00 days |
+| Maximum date discrepancy | 6.00 days |
+
+### Key Findings
+
+- Medication chronology anomalies affect approximately 0.11% of medication records.
+- Anomalies are distributed across medication start years from 1978 through 2026.
+- Lisinopril, Humulin insulin, hydrochlorothiazide, and amlodipine account for approximately 61.5% of detected anomalies.
+- The median and maximum date discrepancies are both six days, suggesting a potentially systematic data generation or export issue.
+- The underlying cause has not been independently verified.
+
+### Data Remediation Strategy
+
+- Preserve all original source records.
+- Introduce a medication chronology quality flag in the analytical layer.
+- Exclude invalid intervals from medication duration calculations.
+- Retain affected patients and encounters for other applicable analyses.
+- Avoid automatically modifying or reversing medication dates.
+- Document analytical exclusions and their impact.
+
+### Business Implications
+
+Invalid medication intervals may affect longitudinal treatment analysis, medication duration estimates, and care management assessments.
+
+The identified anomalies do not independently invalidate patient segmentation or encounter utilization analyses.
+
+### Limitations
+
+The investigation evaluates selected temporal and numerical rules rather than comprehensive clinical validity.
+
+Medication-level and annual anomaly counts have not been normalized against their respective record volumes.
+
+The synthetic nature of the dataset prevents these findings from being interpreted as evidence of actual healthcare provider performance.
+
+**Status:** Assessment completed; medication chronology issue documented with proposed analytical controls.
 
 ## 7. Validation Progress
 
@@ -193,6 +261,6 @@ Status: Pending
 - [x] Orphaned record assessment
 - [x] Missing value assessment
 - [x] Duplicate record assessment
-- [ ] Data type validation
+- [x] Data type validation
 - [ ] Temporal consistency validation
 - [ ] Final data quality assessment
